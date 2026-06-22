@@ -1,0 +1,34 @@
+{
+  "books": [
+    {
+      "title": "ABCDEFG",
+      "total_pages": 20,
+      "status": "complete",
+      "logs": [
+        {
+          "date": "2026-06-22",
+          "pages": 11
+        },
+        {
+          "date": "2026-06-22",
+          "pages": 9
+        }
+      ],
+      "created": "2026-06-22",
+      "rating": 8
+    },
+    {
+      "title": "Фів",
+      "total_pages": 123,
+      "status": "complete",
+      "rating": null,
+      "logs": [
+        {
+          "date": "2026-06-22",
+          "pages": 123
+        }
+      ],
+      "created": "2026-06-22"
+    }
+  ]
+}
