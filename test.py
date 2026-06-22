@@ -179,46 +179,44 @@ def run_tests():
     else:
         print("All tests passed.")
 
-    # Interactive inspection for the user. Data will be deleted when user selects Exit.
-    while True:
-        print("\nInteractive view:\n1) Show total stats\n2) Show monthly stats (YYYY-MM)\n3) List books\n4) Exit and delete test data")
-        choice = input("Choice: ").strip()
-        if choice == '1':
-            totals = d.total_stats()
-            print("Pages per book:")
-            for bt, pages in sorted(totals.get("books", {}).items(), key=lambda x: x[0].lower()):
-                print(f"  {bt}: {pages}")
-            print(f"Overall total: {totals.get('total',0)}")
-        elif choice == '2':
-            s = input("Enter year-month (YYYY-MM): ").strip()
-            try:
-                y, m = map(int, s.split("-"))
-            except Exception:
-                print("Invalid format")
-                continue
-            stats = d.monthly_stats(y, m)
-            if not stats:
-                print("No records for that month.")
-            else:
-                print(f"Total in {y}-{m:02d}: {sum(info.get('total',0) for info in stats.values())}")
-                for day in sorted(stats.keys()):
-                    info = stats[day]
-                    print(f"Day {day}: {info.get('total',0)}")
-                    for bt, pages in sorted(info.get('books', {}).items(), key=lambda x: x[0].lower()):
-                        print(f"  {bt}: {pages}")
-        elif choice == '3':
-            for b in d.list_books():
-                print(b)
-        elif choice == '4' or choice.lower() == 'exit':
-            try:
-                if os.path.exists(TEST_FILE):
-                    os.remove(TEST_FILE)
-                    print("Test data deleted.")
-            except Exception:
-                pass
-            break
+    print("\nAutomated final actions:")
+
+    # 1) Show total stats
+    print("\n Show total stats")
+    totals = d.total_stats()
+    print("Pages per book:")
+    for bt, pages in sorted(totals.get("books", {}).items(), key=lambda x: x[0].lower()):
+        print(f"  {bt}: {pages}")
+    print(f"Overall total: {totals.get('total',0)}")
+
+    # 2) Show monthly stats for specific months (2026-06 and 2026-01)
+    months = [(2026, 6), (2026, 1)]
+    for y, m in months:
+        print(f"\n Monthly stats for {y}-{m:02d}")
+        stats = d.monthly_stats(y, m)
+        if not stats:
+            print("No records for that month.")
         else:
-            print("Unknown choice.")
+            total_month = sum(info.get('total', 0) for info in stats.values())
+            print(f"Total in {y}-{m:02d}: {total_month}")
+            for day in sorted(stats.keys()):
+                info = stats[day]
+                print(f"Day {day}: {info.get('total',0)}")
+                for bt, pages in sorted(info.get('books', {}).items(), key=lambda x: x[0].lower()):
+                    print(f"  {bt}: {pages}")
+
+    # 3) List books
+    print("\n List books")
+    for b in d.list_books():
+        print(b)
+
+    # Exit and delete test data
+    try:
+        if os.path.exists(TEST_FILE):
+            os.remove(TEST_FILE)
+            print("\nTest data deleted.")
+    except Exception:
+        pass
 
 
 if __name__ == '__main__':
